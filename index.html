@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5efff" />
+    <title>Rithu — a little world made just for you</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Free substitutes for the site's licensed fonts (see --font-* in src/style.css) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Inter:wght@500&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- WebGL canvas container (renderer appends its canvas here) -->
+    <div class="scene" id="scene"></div>
+
+    <!-- Loader + audio gate -->
+    <div class="loader" tabindex="-1">
+      <div class="container loader__container">
+        <div class="loader__content">
+          <div class="wordmark loader__logo is-loading" data-brand-wordmark></div>
+          <p class="loader__text" data-brand-teaser></p>
+        </div>
+
+        <!-- Optional gate question (shown before the buttons when GATE.answers is set) -->
+        <form class="loader__gate" hidden autocomplete="off" novalidate>
+          <label class="loader__gate-question" for="gate-answer" data-gate-question></label>
+          <div class="loader__gate-row">
+            <input class="loader__gate-input" id="gate-answer" name="answer" type="text" spellcheck="false" autocapitalize="off" placeholder="Type here" />
+            <button class="ubutton ubutton--md loader__gate-submit" type="submit">
+              <span class="ubutton__content">Unlock</span>
+              <span class="ubutton__line" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="loader__gate-hint" aria-live="polite" data-gate-hint></p>
+        </form>
+
+        <div class="loader__progress">
+          <div class="loader__bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="loader__bar-fill"></div>
+          </div>
+          <div class="grid loader__waiting-text" aria-hidden="true">
+            <span>Wrapping</span>
+            <span>your gift</span>
+            <span>please</span>
+            <span>wait</span>
+            <span data-loader-percent>000%</span>
+            <span>out of</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <div class="loader__actions" hidden>
+          <button class="button button--md button--primary button--dark loader__button" type="button" data-enter="audio" aria-label="Open your gift, with sound">
+            <span class="button__canvas-container"><canvas class="button__gradient"></canvas></span>
+            <span class="button__stroke" aria-hidden="true"></span>
+            <span class="button__icon button__start-icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" stroke-linejoin="round" />
+                <path d="M10.6 5.6a3.3 3.3 0 0 1 0 4.8M12.4 3.9a5.6 5.6 0 0 1 0 8.2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="button__content">
+              <span class="button__content-sub button__content-sub--1">Open your gift 🎁</span>
+              <span class="button__content-sub button__content-sub--2" aria-hidden="true">Open your gift 🎁</span>
+            </span>
+            <span class="button__shadow" aria-hidden="true"></span>
+          </button>
+          <button class="ubutton ubutton--md ubutton--dark" type="button" data-enter="silent">
+            <span class="ubutton__icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                <path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" stroke-linejoin="round" />
+                <path d="M10.5 6l3.5 4M14 6l-3.5 4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="ubutton__content">Open quietly</span>
+            <span class="ubutton__line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UI overlay: fades in during the entrance (opacity 0 → 1) -->
+    <div class="ui">
+      <header class="header">
+        <div class="container grid header__container">
+          <div class="header__logo">
+            <a href="/" class="wordmark wordmark--light" data-brand-wordmark></a>
+          </div>
+          <div class="header__actions">
+            <div class="header__sound">
+              <button class="sound-viz" type="button" aria-label="Toggle sound" data-sound-toggle>
+                <svg class="sound-viz__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <path d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z" stroke-linejoin="round" />
+                  <path class="sound-viz__on" d="M10.6 5.6a3.3 3.3 0 0 1 0 4.8M12.4 3.9a5.6 5.6 0 0 1 0 8.2" stroke-linecap="round" />
+                  <path class="sound-viz__off" d="M10.5 6l3.5 4M14 6l-3.5 4" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Required by the CC BY licence of her 3D model -->
+      <p class="credits" hidden>
+        Her figure: “Sophia Animated 003” by
+        <a href="https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf" target="_blank" rel="noopener">Renderpeople</a>,
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </p>
+
+      <main class="hero-storytelling">
+        <div class="hero-storytelling__screens">
+          <section class="hero-1" data-text-screen="hero-1">
+            <div class="container hero-1__content">
+              <p class="hero-1__text" data-text-mesh="text" data-brand-tagline></p>
+              <h1 class="hero-1__title" data-text-mesh="title">
+                <span class="hero-1__title-sub-1" data-brand-title-lead></span>
+                <span class="hero-1__title-sub-2" data-brand-title-rest></span>
+              </h1>
+            </div>
+          </section>
+        </div>
+      </main>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

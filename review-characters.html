@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Character options — review</title>
+<style>
+  :root { --bg: #f5efff; --ink: #2a1647; --muted: #64698b; --line: #d9cdf2; --accent: #9047ff; --card: #fff; --good: #1f7a4d; --warn: #9a5b00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font: 400 40px/1.1 'Instrument Serif', Georgia, serif; margin: 0 0 6px; }
+  h2 { font: 400 28px/1.15 'Instrument Serif', Georgia, serif; margin: 44px 0 4px; }
+  h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 6px 0; max-width: 78ch; }
+  .lede { color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); margin-right: 6px; background: #fff; }
+  .tag.good { color: var(--good); border-color: #b9e2cd; background: #effaf4; }
+  .tag.warn { color: var(--warn); border-color: #f0d9a8; background: #fff8e8; }
+  .tag.rec { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid.wide { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; }
+  figure img { display: block; width: 100%; background: #9d9d9d; aspect-ratio: 220 / 260; object-fit: cover; }
+  figure.anim img { aspect-ratio: 1 / 1; }
+  figure.photo img { aspect-ratio: 16 / 10; }
+  figcaption { padding: 7px 10px 9px; font-size: 13px; }
+  figcaption b { display: block; font-size: 14px; }
+  figcaption span { color: var(--muted); }
+  .pick { position: absolute; top: 8px; left: 8px; background: var(--accent); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 99px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #faf7ff; }
+  tr:last-child td { border-bottom: 0; }
+  a { color: var(--accent); }
+  .note { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-top: 14px; max-width: 86ch; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Character options for the young man and woman</h1>
+  <p class="lede">Nothing has been downloaded or changed yet. Look through these, then tell me which man and which woman you want (or which other option).</p>
+
+  <h2>Option A — Mixamo, by Adobe <span class="tag rec">my recommendation</span></h2>
+  <p><span class="tag good">free</span><span class="tag good">realistic young people</span><span class="tag good">has sitting, talking and reaching animations</span><span class="tag warn">needs a free Adobe account to download</span></p>
+  <p>Game-quality realistic characters in everyday clothes, all on the same skeleton, with a large library of motion-captured animations. Any animation works on any character. This is the only free source I found that has both the right kind of people and the animations this story needs.</p>
+
+  <h3>Young men</h3>
+  <div class="grid" id="men"></div>
+  <h3>Young women</h3>
+  <div class="grid" id="women"></div>
+
+  <h3>Animations the story would use (shown on Mixamo's preview mannequin)</h3>
+  <div class="grid" id="anims"></div>
+  <p class="lede">In the scene their legs sit in tall grass and the camera is behind them, so the upper body matters most. His reach for the butterfly and their head turns would still be driven by the story code, on top of these.</p>
+
+  <h3>Cartoon-style characters, also from Mixamo (if you would rather not go realistic)</h3>
+  <div class="grid" id="toon"></div>
+
+  <h2>Other options I looked at</h2>
+  <div class="grid wide">
+    <figure class="photo"><img src="https://media.sketchfab.com/models/600d4d4aa71c4181b2567a3605ce8c57/thumbnails/3cc68e4f4155480aab1f2fcdfbc3d1c7/5e025a57d58a4d75aac974bdf9e34052.jpeg" alt="Realistic woman by Jungle Jim on Sketchfab" />
+      <figcaption><b>B — Sketchfab, single realistic models</b><span>e.g. "Alina Ip" by Jungle Jim. More detailed faces than Mixamo. Free with credit to the artist. No matching young man in the same style, and no sitting animations.</span><br><a href="https://sketchfab.com/3d-models/alina-ip-realistic-asian-woman-animated-600d4d4aa71c4181b2567a3605ce8c57" target="_blank" rel="noopener">Open model</a> · <a href="https://sketchfab.com/jungle_jim/models" target="_blank" rel="noopener">Artist's page</a></figcaption></figure>
+    <figure class="photo"><img src="https://media.sketchfab.com/models/35b50a14549645ae99382bd7114f8b3d/thumbnails/3b8e2d3b3e944231b886c1625e627990/f9ab88fcc1d1477e827ad212b49eb6bc.jpeg" alt="Stylized male character by ElegantMesh" />
+      <figcaption><b>C — Paid, animated-film style</b><span>ElegantMesh's stylized characters (men and women in one consistent style). The best-looking option, but each model is paid, and I haven't confirmed the price or whether the licence covers a web page.</span><br><a href="https://sketchfab.com/3d-models/classic-stylized-male-guy-character-35b50a14549645ae99382bd7114f8b3d" target="_blank" rel="noopener">Man</a> · <a href="https://sketchfab.com/3d-models/none-01b3cb0110d04d56908b2790fc2f2c65" target="_blank" rel="noopener">Woman</a> · <a href="https://sketchfab.com/ElegantMesh" target="_blank" rel="noopener">All</a></figcaption></figure>
+    <figure class="photo"><img src="https://media.sketchfab.com/models/05d9dd5bdddd4157bd46dc179781ee6e/thumbnails/913163e3fe10471c8bf6add4a553052f/5a5e3271012c4461a46b3f4eb22da6bd.jpeg" alt="Casual man character by Bogdan Strielecki" />
+      <figcaption><b>B — Sketchfab, simpler style</b><span>"Casual Man Character" by Bogdan Strielecki. Light, clean, free with credit, and works with Mixamo animations. No matching woman by the same artist that I found.</span><br><a href="https://sketchfab.com/3d-models/casual-man-character-05d9dd5bdddd4157bd46dc179781ee6e" target="_blank" rel="noopener">Open model</a></figcaption></figure>
+  </div>
+
+  <div class="scroll">
+  <table>
+    <tr><th>Option</th><th>Look</th><th>Cost</th><th>What you need to do</th><th>Fit for this story</th></tr>
+    <tr><td><b>A. Mixamo</b></td><td>Realistic, game quality</td><td>Free</td><td>Sign in with a free Adobe account, then download two characters and four animations (or let me click through once you're signed in)</td><td>Best. Matching man and woman, sitting / talking / pointing animations included</td></tr>
+    <tr><td><b>B. Sketchfab free models</b></td><td>Varies; some more detailed than Mixamo</td><td>Free, credit required</td><td>Sign in to Sketchfab to download</td><td>Mixed. Hard to find a man and woman in the same style; I would add the poses myself</td></tr>
+    <tr><td><b>C. Paid stylized set</b></td><td>Animated-film style, most polished</td><td>Paid per model</td><td>Buy two models; check the licence allows a web page</td><td>Good look. Poses added by me; licence unconfirmed</td></tr>
+    <tr><td><b>D. Microsoft Rocketbox</b></td><td>Realistic but dated; adults look 30–40, mostly office wear</td><td>Free, MIT licence, no account</td><td>Nothing</td><td>Usable. Older-looking people; file format needs more conversion work</td></tr>
+    <tr><td><b>E. Avatars made from your photos</b> (Avaturn, MetaPerson)</td><td>Realistic, and they would resemble the two of you</td><td>Free tier</td><td>Upload a selfie of each person to that service</td><td>Most personal. It means sending Rithu's photo to a third party, and I haven't checked their terms</td></tr>
+    <tr><td><b>F. Quaternius base characters</b></td><td>Simple low-poly, not realistic</td><td>Free, public domain, no account</td><td>Nothing</td><td>Easy, but not the realism you asked for</td></tr>
+  </table>
+  </div>
+  <p><a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Rocketbox</a> · <a href="https://quaternius.com/packs/universalbasecharacters.html" target="_blank" rel="noopener">Quaternius</a> · <a href="https://www.mixamo.com/#/?page=1&type=Character" target="_blank" rel="noopener">Mixamo characters</a> · <a href="https://www.mixamo.com/#/?page=1&query=sitting&type=Motion%2CMotionPack" target="_blank" rel="noopener">Mixamo sitting animations</a></p>
+
+  <div class="note">
+    <b>Two things to decide with the choice</b>
+    <p>1. <b>How they are drawn:</b> with their own realistic textures (lit and lightly tinted to sit in the purple scene), or run through the flat illustrated shading the current figures use. I'd keep the realistic textures.</p>
+    <p>2. <b>Clothes colour:</b> I can tint a shirt or top toward the scene's lilac palette, or leave the original colours.</p>
+  </div>
+</main>
+<script>
+  const CH = 'https://www.mixamo.com/api/v1/characters/';
+  const AN = 'https://d99n9xvb9513w.cloudfront.net/thumbnails/motions/';
+  const men = [
+    ['Remy', '037852b5-74da-44aa-878b-eccda13e5139', 'Black tee, shorts', true],
+    ['Lewis', 'bb7d74a1-ffe3-4fb5-b6b5-48c5fecc9b4e', 'Teal tee, dark trousers', false],
+    ['Bryce', 'e90a6228-9937-4a24-83f7-886adcfb0a0a', 'Red tee, denim shorts', false],
+    ['Josh', '3bcbf3bf-63f7-435e-ba9e-f3f137aa639d', 'Jacket, jeans', false],
+    ['Brian', 'a58c06c4-3307-40e6-a02d-bfcd658bdbff', 'Polo shirt, jeans', false],
+    ['James', 'd13cd86b-a90f-4c8a-81c9-18fc490b40ba', 'Hoodie, headphones', false],
+  ];
+  const women = [
+    ['Megan', '37f11292-3002-46c3-ac53-f773d1a93026', 'White top, jeans', true],
+    ['Sophie', '61bcdb20-7b85-4f2e-a109-2a0fbd54af78', 'Orange sweatshirt, shorts', false],
+    ['Kate', 'aba68976-90b0-4c6d-9f96-922dd1644be5', 'Blue shirt, tan trousers', false],
+    ['Elizabeth', '5a0e290c-92ea-42e4-afea-cb94ba3fab6d', 'Striped top, jeans', false],
+    ['Jody', '9f639098-16d2-423b-b688-146b0c183dd3', 'Pink top, black trousers', false],
+    ['Martha', 'c01a541d-c585-435a-a2b9-5b0524eba790', 'Navy blouse, beige trousers', false],
+  ];
+  const toon = [
+    ['Aj', 'ffaec2ce-dac0-4a60-ae6c-48caf05fd368', 'Cartoon boy'],
+    ['Amy', '24c3eeb4-6c47-419d-a593-f7b2948b74c7', 'Cartoon girl'],
+    ['Claire', '814bf7d1-9584-4e16-b519-8575e303eb8c', 'Cartoon girl, red dress'],
+    ['Jackie', 'd075dd28-5474-4be1-972b-26a7bb1af2f4', 'Cartoon girl'],
+    ['Michelle', '7f3f4e32-2b70-4c69-9a3d-0bdac6188241', 'Cartoon dancer'],
+  ];
+  const anims = [
+    ['Male Sitting Pose', '150600902', 'On the ground, knees up — his waiting pose'],
+    ['Male Sitting Pose', '150600903', 'On the ground, another variant'],
+    ['Male Sitting Pose', '150600901', 'On the ground, arms round knees — could be hers'],
+    ['Sitting Idle', '124240901', 'On the ground, relaxed'],
+    ['Sitting And Pointing', '137520901', 'Arm raised — the reach for the butterfly'],
+    ['Sitting Talking', '126490902', 'Talking gestures for the last pane'],
+    ['Sitting Laughing', '109810901', 'Laughing, for the last pane'],
+  ];
+  const card = (cls, src, title, sub, pick) =>
+    `<figure class="${cls}">${pick ? '<span class="pick">my pick</span>' : ''}<img loading="lazy" src="${src}" alt="${title}"><figcaption><b>${title}</b><span>${sub}</span></figcaption></figure>`;
+  document.getElementById('men').innerHTML = men.map(([n, id, s, p]) => card('', CH + id + '/assets/thumbnails/static.png', n, s, p)).join('');
+  document.getElementById('women').innerHTML = women.map(([n, id, s, p]) => card('', CH + id + '/assets/thumbnails/static.png', n, s, p)).join('');
+  document.getElementById('toon').innerHTML = toon.map(([n, id, s]) => card('', CH + id + '/assets/thumbnails/static.png', n, s)).join('');
+  document.getElementById('anims').innerHTML = anims.map(([n, id, s]) => card('anim', AN + id + '/animated.gif', n, s)).join('');
+</script>
+</body>
+</html>

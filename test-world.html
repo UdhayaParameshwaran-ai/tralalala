@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>World test</title>
+  <style>html,body{margin:0;height:100%;background:#b8a8e8;overflow:hidden}canvas{display:block}#s{position:fixed;left:8px;top:8px;font:12px monospace;color:#fff}</style>
+</head>
+<body>
+  <div id="s">loading…</div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { World } from '/src/world/World.js';
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    document.body.appendChild(renderer.domElement);
+    const s = document.getElementById('s');
+    const world = new World(renderer);
+    window.__world = world;
+    await world.init((p) => (s.textContent = 'loading ' + Math.round(p * 100) + '%'));
+    s.textContent = 'ready';
+    addEventListener('pointermove', (e) => world.onPointerMove(e));
+    addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); world.onResize(); });
+    const clock = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const dt = clock.getDelta();
+      world.animate(dt);
+      renderer.render(world.scene, world.camera);
+    });
+  </script>
+</body>
+</html>

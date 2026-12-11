@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Old tries for her look, no longer used (kept on this computer only):
+# bench-girl.jpg is someone else's artwork (Pinterest), not ours to publish.
+public/her/bench-girl.jpg
+public/her/hair-behind.mp4
+public/her/sitting-sunset.mp4
